@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apps del socio · San Alfonso Coop. V.</title>
+<meta name="description" content="Acceso a las aplicaciones de San Alfonso Coop. V.: solicitud de ayudas del Programa Operativo y cuaderno de campo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f5a43">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="San Alfonso">
+<style>
+:root{
+  --ink:#1f2421; --muted:#5c6560; --line:#dcd8cb; --bg:#f5f3ec; --card:#fff;
+  --green:#1f5a43; --green-2:#2a6e53; --green-soft:#eef4f0;
+  --orange:#e07b24; --orange-t:#b04e0c; --orange-soft:#fdf3ea;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px;width:100%}
+
+header{background:#fff;border-bottom:3px solid var(--green);padding:calc(18px + env(safe-area-inset-top)) 0 18px}
+header .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
+header img{width:150px;height:auto;display:block}
+header h1{margin:12px 0 2px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:var(--muted);font-size:14.5px}
+
+main{flex:1;padding:28px 18px 10px}
+.q{margin:0 2px 14px;font-size:15px;color:var(--muted);text-align:center}
+
+.app{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;text-decoration:none;position:relative;transition:border-color .15s ease,box-shadow .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.app:hover{border-color:#b9b4a3;box-shadow:0 4px 16px rgba(24,58,43,.08)}
+.app:active{transform:scale(.99)}
+.app:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.ico{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center}
+.ico svg{width:32px;height:32px}
+.a1 .ico{background:var(--orange-soft);color:var(--orange-t)}
+.a2 .ico{background:var(--green-soft);color:var(--green)}
+.tx{flex:1;min-width:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px}
+.a1 .tag{color:var(--orange-t)}
+.a2 .tag{color:var(--green-2)}
+.app h2{margin:0 0 6px;font-size:19px;line-height:1.25}
+.app p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.app ul{margin:0 0 14px;padding:0;list-style:none;font-size:14.5px}
+.app li{padding-left:18px;position:relative;margin:3px 0}
+.app li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;color:#fff;border-radius:10px;padding:11px 16px;min-height:44px}
+.a1 .go{background:var(--orange-t)}
+.a2 .go{background:var(--green)}
+.go svg{width:18px;height:18px;transition:transform .15s ease}
+.app:hover .go svg{transform:translateX(3px)}
+
+.inst{display:flex;justify-content:center;margin:6px 0 4px}
+.inst button{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:10px;min-height:44px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.inst button:hover{background:var(--green-soft)}
+.hidden{display:none!important}
+
+.help{position:fixed;inset:0;background:rgba(20,30,25,.45);z-index:60;display:grid;place-items:center;padding:16px}
+.help>div{background:#fff;border-radius:12px;max-width:420px;padding:20px 22px;font-size:15px}
+.help h3{margin:0 0 8px;font-size:17px}
+.help ol{margin:6px 0 14px;padding-left:20px}
+.help button{border:0;background:var(--green);color:#fff;border-radius:10px;min-height:44px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+
+footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12.5px}
+
+@media (max-width:420px){
+  .app{padding:16px 14px;gap:12px}
+  .ico{width:48px;height:48px;border-radius:12px}
+  .ico svg{width:26px;height:26px}
+  .go{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.app,.go svg{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="logo-san-alfonso.png" width="300" height="250" alt="San Alfonso Coop. V.">
+    <h1>Aplicaciones para socios</h1>
+    <p>Elija la aplicación que necesita</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="q">¿Qué quiere hacer?</p>
+
+  <!-- 1 · SOLICITUDES DE AYUDA -->
+  <a class="app a1" href="https://tecnico2sanalfonso-alt.github.io/solicitudes-2028/index.html">
+    <div class="ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13l2 2 4-4"/></svg>
+    </div>
+    <div class="tx">
+      <span class="tag">Ayudas · Programa Operativo 2028</span>
+      <h2>Solicitar ayudas</h2>
+      <p>Para pedir a la cooperativa la inclusión de sus actuaciones en el Programa Operativo.</p>
+      <ul>
+        <li>Transformación varietal (reconversión de parcelas)</li>
+        <li>Inversiones individuales en la explotación</li>
+        <li>Medidas medioambientales</li>
+      </ul>
+      <span class="go">Abrir solicitudes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </div>
+  </a>
+
+  <!-- 2 · CUADERNO DE CAMPO -->
+  <a class="app a2" href="https://tecnico2sanalfonso-alt.github.io/cuaderno-campo/">
+    <div class="ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="13" height="18" rx="2"/><path d="M3.5 7h3M3.5 12h3M3.5 17h3"/><path d="M10 8h6M10 11.5h6"/><path d="M12.5 18c0-2 1.2-3.2 3-3.2 0 2-1.2 3.2-3 3.2zM12.5 18c0-1.6-.9-2.5-2.3-2.5 0 1.6.9 2.5 2.3 2.5z"/></svg>
+    </div>
+    <div class="tx">
+      <span class="tag">Registro diario</span>
+      <h2>Cuaderno de campo</h2>
+      <p>Para anotar los trabajos que realiza en sus parcelas y llevar al día el cuaderno de explotación.</p>
+      <ul>
+        <li>Tratamientos fitosanitarios</li>
+        <li>Fertilización y abonados</li>
+        <li>Los datos se guardan en su propio móvil</li>
+      </ul>
+      <span class="go">Abrir cuaderno
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </span>
+    </div>
+  </a>
+
+  <div class="inst"><button id="btnInst" class="hidden" type="button">Añadir a la pantalla de inicio</button></div>
+</main>
+
+<footer>San Alfonso Coop. V. · CIF F12654596</footer>
+
+<div id="help" class="help hidden" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div>
+    <h3 id="helpT">Añadir a la pantalla de inicio</h3>
+    <ol id="helpL"></ol>
+    <button type="button" id="helpX">Entendido</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+  var btn=document.getElementById('btnInst'), help=document.getElementById('help'), list=document.getElementById('helpL'), ev=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(standalone) return;
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; btn.classList.remove('hidden'); });
+  if(ios) btn.classList.remove('hidden');
+  btn.addEventListener('click',function(){
+    if(ev){ ev.prompt(); ev.userChoice.finally(function(){ ev=null; btn.classList.add('hidden'); }); return; }
+    list.innerHTML = ios
+      ? '<li>Pulse el botón <b>Compartir</b> de Safari (cuadrado con flecha).</li><li>Elija <b>Añadir a pantalla de inicio</b>.</li><li>Pulse <b>Añadir</b>.</li>'
+      : '<li>Abra el menú del navegador (<b>⋮</b>).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li>';
+    help.classList.remove('hidden');
+  });
+  document.getElementById('helpX').addEventListener('click',function(){ help.classList.add('hidden'); });
+  help.addEventListener('click',function(e){ if(e.target===help) help.classList.add('hidden'); });
+})();
+</script>
+</body>
+</html>

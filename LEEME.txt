@@ -1,0 +1,19 @@
+PÁGINA DE ENTRADA · APLICACIONES SAN ALFONSO COOP. V.
+Una sola dirección y un solo icono para las dos apps (Solicitudes y Cuaderno de campo).
+Las dos apps no se tocan: siguen en sus repositorios y direcciones actuales.
+
+PUBLICAR (recomendado: dirección corta sin subcarpeta)
+1. En la cuenta tecnico2sanalfonso-alt cree un repositorio llamado EXACTAMENTE:
+      tecnico2sanalfonso-alt.github.io
+2. Suba el contenido de esta carpeta (incluido el archivo .nojekyll).
+3. Settings > Pages > Branch: main / (root).
+4. Dirección resultante: https://tecnico2sanalfonso-alt.github.io/
+5. (Opcional) Cree un enlace corto nuevo en is.gd apuntando a esa dirección.
+
+Alternativa: repositorio con otro nombre (p. ej. "apps") -> https://tecnico2sanalfonso-alt.github.io/apps/
+Funciona igual, pero si el socio la instala como app, al abrir Solicitudes o Cuaderno
+se abrirán en una pestaña del navegador en lugar de dentro de la misma ventana.
+
+ACTUALIZAR
+Sustituya index.html y cambie V="portal-v1" por "portal-v2" en sw.js.
+Si cambia la dirección de alguna app, edite los dos enlaces href="..." de index.html.
