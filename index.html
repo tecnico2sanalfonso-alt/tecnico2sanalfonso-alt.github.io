@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apps del socio · San Alfonso Coop. V.</title>
 <meta name="description" content="Acceso a las aplicaciones de San Alfonso Coop. V.: solicitud de ayudas del Programa Operativo y cuaderno de campo.">
+<script>/* captura temprana del permiso de instalación del navegador */window.__bip=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;try{document.dispatchEvent(new Event("sa-bip"));}catch(x){}});addEventListener("appinstalled",function(){window.__bip=null;});
+/* Android: dentro de WhatsApp, Facebook, Instagram… se abre en Chrome, que sí permite instalar */window.__saIntent=function(u){var ua=navigator.userAgent;if(!/Android/i.test(ua)||!/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\//i.test(ua))return false;var x=new URL(u||"/?instalar=1",location.href);location.href="intent://"+x.host+x.pathname+x.search+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(x.href)+";end";return true;};</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -209,11 +211,13 @@ footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:cen
   if(standalone) return;
   // el botón se ve siempre (salvo si ya se abre como app instalada)
   btn.classList.remove('hidden');
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; });
+  ev=window.__bip; document.addEventListener('sa-bip',function(){ ev=window.__bip; });
   window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); });
   var ua=navigator.userAgent, edge=/Edg\//.test(ua), samsung=/SamsungBrowser/.test(ua), firefox=/Firefox|FxiOS/.test(ua), movil=/Android|iPhone|iPad|iPod/i.test(ua)||ios;
   btn.addEventListener('click',function(){
-    if(ev){ ev.prompt(); ev.userChoice.finally(function(){ ev=null; btn.classList.add('hidden'); }); return; }
+    ev=ev||window.__bip;
+    if(ev){ var e2=ev; ev=null; window.__bip=null; e2.prompt(); e2.userChoice.then(function(r){ if(r&&r.outcome==='accepted') btn.classList.add('hidden'); }); return; }
+    if(window.__saIntent&&window.__saIntent('/?instalar=1')) return;
     var fin='<li>Aparecerá el icono de <b>San Alfonso</b>: al abrirlo verá esta pantalla con las dos aplicaciones.</li>';
     list.innerHTML = ios
       ? '<li>Abra esta página en <b>Safari</b>.</li><li>Pulse el botón <b>Compartir</b> (cuadrado con una flecha hacia arriba).</li><li>Elija <b>Añadir a pantalla de inicio</b> y pulse <b>Añadir</b>.</li>'+fin
