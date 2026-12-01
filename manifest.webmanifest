@@ -35,7 +35,7 @@
       "name": "Solicitar ayudas",
       "short_name": "Solicitudes",
       "description": "Solicitud de ayudas del Programa Operativo",
-      "url": "/solicitudes-2028/index.html",
+      "url": "/solicitudes-2028/",
       "icons": [
         {
           "src": "icon-192.png",
