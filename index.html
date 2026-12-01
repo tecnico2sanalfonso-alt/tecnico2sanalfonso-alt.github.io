@@ -56,9 +56,10 @@ main{flex:1;padding:28px 18px 10px}
 .go svg{width:18px;height:18px;transition:transform .15s ease}
 .app:hover .go svg{transform:translateX(3px)}
 
-.inst{display:flex;justify-content:center;margin:6px 0 4px}
-.inst button{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:10px;min-height:44px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
-.inst button:hover{background:var(--green-soft)}
+.inst{display:flex;justify-content:center;margin:14px 0 0}
+.inst button{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--orange-t);color:#fff;border-radius:10px;min-height:44px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.inst button:hover{background:#934009}
+.inst button svg{width:18px;height:18px}
 .inst button.pulse{background:var(--green);color:#fff;box-shadow:0 0 0 0 rgba(31,90,67,.5);animation:pl 1.6s ease-out 3}
 @keyframes pl{to{box-shadow:0 0 0 14px rgba(31,90,67,0)}}
 @media (prefers-reduced-motion:reduce){.inst button.pulse{animation:none}}
@@ -88,6 +89,7 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
     <img src="logo-san-alfonso.png" width="300" height="250" alt="San Alfonso Coop. V.">
     <h1>Aplicaciones para socios</h1>
     <p>Elija la aplicación que necesita</p>
+    <div class="inst"><button id="btnInst" class="hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Instalar la app de San Alfonso</button></div>
   </div>
 </header>
 
@@ -134,7 +136,6 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
     </div>
   </a>
 
-  <div class="inst"><button id="btnInst" class="hidden" type="button">Instalar la app de San Alfonso</button></div>
 </main>
 
 <footer>San Alfonso Coop. V. · CIF F12654596</footer>
@@ -154,13 +155,21 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
   var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(standalone) return;
-  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; btn.classList.remove('hidden'); });
-  if(ios) btn.classList.remove('hidden');
+  // el botón se ve siempre (salvo si ya se abre como app instalada)
+  btn.classList.remove('hidden');
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); ev=e; });
+  window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); });
+  var ua=navigator.userAgent, edge=/Edg\//.test(ua), samsung=/SamsungBrowser/.test(ua), firefox=/Firefox|FxiOS/.test(ua), movil=/Android|iPhone|iPad|iPod/i.test(ua)||ios;
   btn.addEventListener('click',function(){
     if(ev){ ev.prompt(); ev.userChoice.finally(function(){ ev=null; btn.classList.add('hidden'); }); return; }
+    var fin='<li>Aparecerá el icono de <b>San Alfonso</b>: al abrirlo verá esta pantalla con las dos aplicaciones.</li>';
     list.innerHTML = ios
-      ? '<li>Pulse el botón <b>Compartir</b> de Safari (cuadrado con flecha).</li><li>Elija <b>Añadir a pantalla de inicio</b>.</li><li>Pulse <b>Añadir</b>.</li><li>Aparecerá el logo de San Alfonso con las dos apps dentro.</li>'
-      : '<li>Abra el menú del navegador (<b>⋮</b>).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li>';
+      ? '<li>Abra esta página en <b>Safari</b>.</li><li>Pulse el botón <b>Compartir</b> (cuadrado con una flecha hacia arriba).</li><li>Elija <b>Añadir a pantalla de inicio</b> y pulse <b>Añadir</b>.</li>'+fin
+      : samsung ? '<li>Abra el menú del navegador (<b>≡</b> abajo a la derecha).</li><li>Elija <b>Añadir página a</b> → <b>Pantalla de inicio</b>.</li>'+fin
+      : firefox ? '<li>Este navegador no instala aplicaciones en el ordenador.</li><li>Abra esta misma página en <b>Chrome</b> o <b>Edge</b> y pulse otra vez este botón.</li>'
+      : movil ? '<li>Abra el menú del navegador (<b>⋮</b> arriba a la derecha).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li>'+fin
+      : edge ? '<li>Abra el menú de Edge (<b>…</b> arriba a la derecha).</li><li>Elija <b>Aplicaciones</b> → <b>Instalar este sitio como aplicación</b>.</li>'+fin
+      : '<li>Pulse el icono de instalar en la barra de direcciones (una pantalla con una flecha), a la derecha.</li><li>O abra el menú (<b>⋮</b>) → <b>Transmitir, guardar y compartir</b> → <b>Instalar página como aplicación</b>.</li>'+fin;
     help.classList.remove('hidden');
   });
   // llegada desde una de las apps con «Instalar app»: se ofrece instalar la entrada completa
