@@ -93,7 +93,36 @@ main.wrap{flex:1;padding:28px 20px 10px;max-width:1000px}
 
 footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px}
 
+/* identificación del socio (una vez, se comparte con las dos apps) */
+.ident{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:22px 24px;max-width:640px}
+.ident h2{margin:0 0 4px;font-size:19px;font-weight:650}
+.ident .sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.ident label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.ident input{width:100%;height:50px;border:1px solid #b9c2bd;border-radius:6px;padding:0 14px;font:inherit;font-size:20px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
+.ident input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(31,90,67,.15)}
+.ident input.bad{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.12)}
+.coops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 0}
+.coop{position:relative;height:96px;border:1px solid var(--line);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer;padding:10px;font:inherit;transition:border-color .15s ease,box-shadow .15s ease}
+.coop:hover{border-color:#9aa7a0}
+.coop img{max-width:88%;max-height:56px;object-fit:contain}
+.coop .ck{position:absolute;top:7px;left:7px;width:20px;height:20px;border-radius:4px;border:2px solid var(--orange-t);display:grid;place-items:center;color:transparent;font-size:12px;font-weight:800;background:#fff}
+.coop.on{border:2px solid var(--orange-t);box-shadow:0 0 0 3px rgba(176,78,12,.12)}
+.coop.on .ck{background:var(--orange-t);color:#fff}
+.coop:focus-visible,.idbtn:focus-visible,.who button:focus-visible{outline:3px solid #9cc6b0;outline-offset:2px}
+.idmsg{min-height:20px;margin:10px 0 0;font-size:13.5px;color:#b3261e;font-weight:600}
+.idbtn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:6px;background:var(--green);color:#fff;font:inherit;font-size:15.5px;font-weight:650;cursor:pointer}
+.idbtn:hover{background:var(--green-2)}
+.idbtn svg{width:18px;height:18px}
+.idnote{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+.who{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:10px 14px;margin:0 0 18px}
+.who img{height:34px;width:auto}
+.who .wt{flex:1;min-width:0;font-size:14px}
+.who .wt b{font-size:16px;letter-spacing:.5px}
+.who .wt span{display:block;color:var(--muted);font-size:12.5px}
+.who button{height:34px;padding:0 12px;border:1px solid #c5cec9;border-radius:6px;background:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.who button:hover{background:var(--green-soft)}
 @media (max-width:760px){ .apps{grid-template-columns:1fr} }
+@media (max-width:520px){ .coops{grid-template-columns:1fr} .coop{height:72px} .ident{padding:18px 16px} }
 @media (max-width:640px){
   header.top .wrap{gap:10px;padding:10px 12px}
   .sa-logo img{height:38px}
@@ -132,6 +161,23 @@ footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:cen
 </header>
 
 <main class="wrap">
+  <section class="ident hidden" id="ident" aria-labelledby="idT">
+    <h2 id="idT">Identifíquese para empezar</h2>
+    <p class="sub">Se pide una sola vez: lo usan las dos aplicaciones (solicitudes y cuaderno de campo).</p>
+    <label class="f" for="idDni">DNI o CIF del titular</label>
+    <input id="idDni" autocomplete="off" autocapitalize="characters" inputmode="text" placeholder="12345678Z" maxlength="12">
+    <label class="f" style="margin-top:16px">¿De qué cooperativa es socio?</label>
+    <div class="coops" role="radiogroup" aria-label="Cooperativa">
+      <button type="button" class="coop" role="radio" aria-checked="false" data-coop="San Alfonso"><span class="ck">✓</span><img src="coop-sanalfonso.png" alt="San Alfonso"></button>
+      <button type="button" class="coop" role="radio" aria-checked="false" data-coop="Cofru"><span class="ck">✓</span><img src="coop-cofru.png" alt="Cofru"></button>
+      <button type="button" class="coop" role="radio" aria-checked="false" data-coop="Agroal"><span class="ck">✓</span><img src="coop-agroal.png" alt="Agroal"></button>
+    </div>
+    <p class="idmsg" id="idMsg" role="alert"></p>
+    <button type="button" class="idbtn" id="idOk">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <p class="idnote">Se guarda solo en este móvil u ordenador. Si el dispositivo lo usan varias personas, pulse «Cambiar de socio» al terminar.</p>
+  </section>
+  <div id="appsWrap" class="hidden">
+  <div class="who" id="who"></div>
   <h2 class="q">¿Qué quiere hacer?</h2>
   <div class="apps">
 
@@ -175,6 +221,7 @@ footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:cen
     </div>
   </a>
   </div>
+  </div>
 </main>
 
 <footer>San Alfonso Coop. V. · CIF F12654596<br>Dudas: Miguel Traver · <a href="tel:663816140">663 816 140</a></footer>
@@ -201,6 +248,33 @@ footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:cen
 </div>
 
 <script>
+/* Socio identificado: lo comparten la entrada, Solicitudes y Cuaderno de campo (misma dirección web) */
+(function(){
+  var K='sa-socio', LOGO={"San Alfonso":"coop-sanalfonso.png","Cofru":"coop-cofru.png","Agroal":"coop-agroal.png"};
+  var $=function(i){return document.getElementById(i);}, coop="";
+  function leer(){ try{ return JSON.parse(localStorage.getItem(K)||"null"); }catch(e){ return null; } }
+  function norm(v){ v=String(v||"").toUpperCase().replace(/[^0-9A-Z]/g,""); if(/^\d{7}[A-Z]$/.test(v)) v="0"+v; return v; }
+  function valido(v){ var L="TRWAGMYFPDXBNJZSQVHLCKE";
+    if(/^\d{8}[A-Z]$/.test(v)) return L[+v.slice(0,8)%23]===v[8];
+    if(/^[XYZ]\d{7}[A-Z]$/.test(v)) return L[+("XYZ".indexOf(v[0])+v.slice(1,8))%23]===v[8];
+    return /^[ABCDEFGHJNPQRSUVW]\d{7}[0-9A-J]$/.test(v); }
+  function pinta(){ var o=leer();
+    if(/[?&]cambiar=1/.test(location.search)){ try{ localStorage.removeItem(K); }catch(e){} o=null; history.replaceState(null,"",location.pathname); }
+    $('ident').classList.toggle('hidden',!!o); $('appsWrap').classList.toggle('hidden',!o);
+    if(o){ $('who').innerHTML='<img src="'+(LOGO[o.coop]||"coop-sanalfonso.png")+'" alt=""><div class="wt">Socio <b>'+o.dni+'</b><span>'+o.coop+'</span></div><button type="button" id="idCh">Cambiar de socio</button>';
+      $('idCh').onclick=function(){ try{ localStorage.removeItem(K); }catch(e){} coop=""; $('idDni').value=""; Array.prototype.forEach.call(document.querySelectorAll('.coop'),function(b){ b.classList.remove('on'); b.setAttribute('aria-checked','false'); }); pinta(); $('idDni').focus(); }; }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.coop'),function(b){ b.onclick=function(){ coop=b.getAttribute('data-coop'); Array.prototype.forEach.call(document.querySelectorAll('.coop'),function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-checked',x===b?'true':'false'); }); $('idMsg').textContent=''; }; });
+  $('idDni').addEventListener('input',function(){ this.classList.remove('bad'); $('idMsg').textContent=''; });
+  function ok(){ var d=norm($('idDni').value);
+    if(!d){ $('idMsg').textContent='Escriba el DNI o CIF del titular.'; $('idDni').focus(); return; }
+    if(!valido(d)){ $('idMsg').textContent='Ese DNI o CIF no es correcto: revise los números y la letra.'; $('idDni').classList.add('bad'); $('idDni').focus(); return; }
+    if(!coop){ $('idMsg').textContent='Elija su cooperativa.'; return; }
+    try{ localStorage.setItem(K,JSON.stringify({dni:d,coop:coop,t:Date.now()})); }catch(e){}
+    pinta(); window.scrollTo(0,0); }
+  $('idOk').onclick=ok; $('idDni').addEventListener('keydown',function(e){ if(e.key==='Enter') ok(); });
+  pinta(); if(!leer()) setTimeout(function(){ $('idDni').focus(); },100);
+})();
 (function(){
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
   var btn=document.getElementById('btnInst'), help=document.getElementById('help'), list=document.getElementById('helpL'), ev=null;
