@@ -57,5 +57,11 @@
         }
       ]
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://tecnico2sanalfonso-alt.github.io/manifest.webmanifest"
+    }
   ]
 }

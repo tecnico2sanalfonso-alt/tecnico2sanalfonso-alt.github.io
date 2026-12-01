@@ -278,7 +278,7 @@ footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:cen
 (function(){
   if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
   var btn=document.getElementById('btnInst'), help=document.getElementById('help'), list=document.getElementById('helpL'), ev=null;
-  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  var standalone=window.matchMedia('(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen), (display-mode: window-controls-overlay)').matches||window.navigator.standalone===true||document.referrer.indexOf('android-app://')===0;
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var D=document.getElementById('dudas'); document.getElementById('bDudas').onclick=function(){ D.classList.remove('hidden'); };
   document.getElementById('dudasX').onclick=function(){ D.classList.add('hidden'); }; D.addEventListener('click',function(e){ if(e.target===D) D.classList.add('hidden'); });
@@ -287,11 +287,14 @@ footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:cen
   btn.classList.remove('hidden');
   ev=window.__bip; document.addEventListener('sa-bip',function(){ ev=window.__bip; });
   window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); });
+  var yaInst=false;
+  if(navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function(L){ if(L&&L.length&&!ev){ yaInst=true; btn.querySelector('span').textContent='App ya instalada'; } }).catch(function(){});
   var ua=navigator.userAgent, edge=/Edg\//.test(ua), samsung=/SamsungBrowser/.test(ua), firefox=/Firefox|FxiOS/.test(ua), movil=/Android|iPhone|iPad|iPod/i.test(ua)||ios;
   btn.addEventListener('click',function(){
     ev=ev||window.__bip;
     if(ev){ var e2=ev; ev=null; window.__bip=null; e2.prompt(); e2.userChoice.then(function(r){ if(r&&r.outcome==='accepted') btn.classList.add('hidden'); }); return; }
     if(window.__saIntent&&window.__saIntent('/?instalar=1')) return;
+    if(yaInst){ document.getElementById('helpT').textContent='La app ya está instalada'; list.innerHTML='<li>Ábrala desde el icono de <b>San Alfonso</b> en el escritorio, el menú Inicio o la pantalla de inicio del móvil.</li><li>En el ordenador también puede pulsar <b>Abrir en la aplicación</b> en la barra de direcciones.</li>'; help.classList.remove('hidden'); return; }
     var fin='<li>Aparecerá el icono de <b>San Alfonso</b>: al abrirlo verá esta pantalla con las dos aplicaciones.</li>';
     list.innerHTML = ios
       ? '<li>Abra esta página en <b>Safari</b>.</li><li>Pulse el botón <b>Compartir</b> (cuadrado con una flecha hacia arriba).</li><li>Elija <b>Añadir a pantalla de inicio</b> y pulse <b>Añadir</b>.</li>'+fin
