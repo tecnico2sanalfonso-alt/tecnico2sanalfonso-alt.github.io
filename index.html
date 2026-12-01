@@ -14,30 +14,46 @@
 <meta name="apple-mobile-web-app-title" content="San Alfonso">
 <style>
 :root{
-  --ink:#1f2421; --muted:#5c6560; --line:#dcd8cb; --bg:#f5f3ec; --card:#fff;
+  --ink:#17201b; --muted:#5b655f; --line:#dde3df; --bg:#f4f6f5; --card:#fff; --sh:0 1px 2px rgba(16,32,24,.05),0 2px 8px rgba(16,32,24,.04);
   --green:#1f5a43; --green-2:#2a6e53; --green-soft:#eef4f0;
   --orange:#e07b24; --orange-t:#b04e0c; --orange-soft:#fdf3ea;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 a{color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px;width:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px;width:100%}
 
-header{background:#fff;border-bottom:3px solid var(--green);padding:calc(18px + env(safe-area-inset-top)) 0 18px}
-header .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
-header img{width:150px;height:auto;display:block}
-header h1{margin:12px 0 2px;font-size:20px;font-weight:700;letter-spacing:-.01em}
-header p{margin:0;color:var(--muted);font-size:14.5px}
+/* cabecera: la misma que en Solicitudes y Cuaderno de campo */
+header.top{background:#fff;border-bottom:3px solid var(--green);padding-top:env(safe-area-inset-top)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding:12px 20px}
+.sa-logo{display:block;flex:none;line-height:0}
+.sa-logo img{height:50px;width:auto;display:block}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:4px 0}
+.sa-tit{flex:1;min-width:0}
+header.top h1{font-size:18px;font-weight:650;margin:0;letter-spacing:-.01em;line-height:1.2}
+.sa-tit p{margin:3px 0 0;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sa-act{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.sa-inst{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border:0;border-radius:6px;background:var(--orange-t);color:#fff;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s ease}
+.sa-inst:hover{background:#934009}
+.sa-inst svg{width:16px;height:16px;flex:none}
+.sa-inst.pulse{box-shadow:0 0 0 0 rgba(176,78,12,.5);animation:pl 1.6s ease-out 3}
+@keyframes pl{to{box-shadow:0 0 0 12px rgba(176,78,12,0)}}
+@media (prefers-reduced-motion:reduce){.sa-inst.pulse{animation:none}}
+.sa-inst:focus-visible,.sa-logo:focus-visible,.sa-dudas:focus-visible{outline:3px solid #9cc6b0;outline-offset:2px}
 
-main{flex:1;padding:28px 18px 10px}
-.q{margin:0 2px 14px;font-size:15px;color:var(--muted);text-align:center}
+main.wrap{flex:1;padding:28px 20px 10px;max-width:1000px}
+.q{margin:0 2px 14px;font-size:19px;font-weight:650;color:var(--ink)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
-.app{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;text-decoration:none;position:relative;transition:border-color .15s ease,box-shadow .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
-.app:hover{border-color:#b9b4a3;box-shadow:0 4px 16px rgba(24,58,43,.08)}
+.app{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:20px;text-decoration:none;position:relative;transition:border-color .15s ease,box-shadow .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent}
+.app:hover{border-color:#b8c4be;box-shadow:0 4px 16px rgba(16,32,24,.08)}
+.tx{display:flex;flex-direction:column;align-self:stretch}
+.tx ul{flex:1}
+.go{align-self:flex-start}
 .app:active{transform:scale(.99)}
 .app:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.ico{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center}
+.ico{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center}
 .ico svg{width:32px;height:32px}
 .a1 .ico{background:var(--orange-soft);color:var(--orange-t)}
 .a2 .ico{background:var(--green-soft);color:var(--green)}
@@ -50,29 +66,44 @@ main{flex:1;padding:28px 18px 10px}
 .app ul{margin:0 0 14px;padding:0;list-style:none;font-size:14.5px}
 .app li{padding-left:18px;position:relative;margin:3px 0}
 .app li::before{content:"";position:absolute;left:3px;top:.6em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
-.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px;color:#fff;border-radius:10px;padding:11px 16px;min-height:44px}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#fff;border-radius:6px;padding:10px 16px;min-height:42px}
 .a1 .go{background:var(--orange-t)}
 .a2 .go{background:var(--green)}
 .go svg{width:18px;height:18px;transition:transform .15s ease}
 .app:hover .go svg{transform:translateX(3px)}
 
-.inst{display:flex;justify-content:center;margin:14px 0 0}
-.inst button{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--orange-t);color:#fff;border-radius:10px;min-height:44px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
-.inst button:hover{background:#934009}
-.inst button svg{width:18px;height:18px}
-.inst button.pulse{background:var(--green);color:#fff;box-shadow:0 0 0 0 rgba(31,90,67,.5);animation:pl 1.6s ease-out 3}
-@keyframes pl{to{box-shadow:0 0 0 14px rgba(31,90,67,0)}}
-@media (prefers-reduced-motion:reduce){.inst button.pulse{animation:none}}
 .hidden{display:none!important}
 
 .help{position:fixed;inset:0;background:rgba(20,30,25,.45);z-index:60;display:grid;place-items:center;padding:16px}
-.help>div{background:#fff;border-radius:12px;max-width:420px;padding:20px 22px;font-size:15px}
+.help>div{background:#fff;border-radius:10px;max-width:460px;padding:20px 22px;font-size:15px;max-height:85vh;overflow:auto}
+.help details{border-top:1px solid var(--line);padding:9px 0}
+.help summary{cursor:pointer;font-weight:600}
+.help details p{margin:6px 0 0;color:var(--muted)}
+.help a{color:var(--green);font-weight:600}
+/* botón de Dudas: el mismo que en las apps */
+.sa-dudas{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 8px;border:0;border-radius:24px;background:var(--green);color:#fff;font:inherit;font-weight:700;font-size:15px;box-shadow:0 6px 18px rgba(16,32,24,.25);cursor:pointer;transition:background .15s ease,transform .15s ease}
+.sa-dudas .q2{width:32px;height:32px;border-radius:16px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:19px;font-weight:800;line-height:1}
+.sa-dudas:hover{background:var(--green-2);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.sa-dudas{transition:none}.sa-dudas:hover{transform:none}}
 .help h3{margin:0 0 8px;font-size:17px}
 .help ol{margin:6px 0 14px;padding-left:20px}
-.help button{border:0;background:var(--green);color:#fff;border-radius:10px;min-height:44px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
+.help button.ok{border:0;background:var(--green);color:#fff;border-radius:10px;min-height:44px;padding:0 18px;font:inherit;font-weight:600;cursor:pointer}
 
-footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12.5px}
+footer{padding:18px 20px calc(84px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:12px}
 
+@media (max-width:760px){ .apps{grid-template-columns:1fr} }
+@media (max-width:640px){
+  header.top .wrap{gap:10px;padding:10px 12px}
+  .sa-logo img{height:38px}
+  .sep{display:none}
+  header.top h1{font-size:15px}
+  .sa-tit p{font-size:11.5px}
+  .sa-inst span{display:none}
+  .sa-inst{width:38px;height:38px;padding:0;justify-content:center}
+  main.wrap{padding:18px 12px 10px}
+  .q{font-size:17px}
+  .sa-dudas{right:10px;height:44px;padding:0 14px 0 6px}
+}
 @media (max-width:420px){
   .app{padding:16px 14px;gap:12px}
   .ico{width:48px;height:48px;border-radius:12px}
@@ -84,17 +115,23 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
 </head>
 <body>
 
-<header>
+<header class="top">
   <div class="wrap">
-    <img src="logo-san-alfonso.png" width="300" height="250" alt="San Alfonso Coop. V.">
-    <h1>Aplicaciones para socios</h1>
-    <p>Elija la aplicación que necesita</p>
-    <div class="inst"><button id="btnInst" class="hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Instalar la app de San Alfonso</button></div>
+    <a class="sa-logo" href="/" aria-label="San Alfonso Coop. V. · Aplicaciones para socios"><img src="logo-san-alfonso.png" width="300" height="250" alt="San Alfonso Coop. V."></a>
+    <div class="sep"></div>
+    <div class="sa-tit">
+      <h1>Aplicaciones para socios</h1>
+      <p>San Alfonso Coop. V. · Solicitudes de ayudas y cuaderno de campo</p>
+    </div>
+    <div class="sa-act">
+      <button type="button" class="sa-inst hidden" id="btnInst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 19h14"/></svg><span>Instalar app</span></button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <p class="q">¿Qué quiere hacer?</p>
+  <h2 class="q">¿Qué quiere hacer?</h2>
+  <div class="apps">
 
   <!-- 1 · SOLICITUDES DE AYUDA -->
   <a class="app a1" href="https://tecnico2sanalfonso-alt.github.io/solicitudes-2028/index.html">
@@ -127,7 +164,7 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
       <p>Para anotar los trabajos que realiza en sus parcelas y llevar al día el cuaderno de explotación.</p>
       <ul>
         <li>Tratamientos fitosanitarios</li>
-        <li>Fertilización y abonados</li>
+        <li>Fertilización, abonados y labores</li>
         <li>Los datos se guardan en su propio móvil</li>
       </ul>
       <span class="go">Abrir cuaderno
@@ -135,16 +172,29 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
       </span>
     </div>
   </a>
-
+  </div>
 </main>
 
 <footer>San Alfonso Coop. V. · CIF F12654596</footer>
+
+<button type="button" class="sa-dudas" id="bDudas" aria-label="Dudas sobre las aplicaciones"><span class="q2" aria-hidden="true">?</span><span>Dudas</span></button>
+<div id="dudas" class="help hidden" role="dialog" aria-modal="true" aria-labelledby="dudasT">
+  <div>
+    <h3 id="dudasT">Dudas sobre las aplicaciones</h3>
+    <details open><summary>¿Qué aplicación uso?</summary><p>«Solicitar ayudas» para pedir la transformación varietal, inversiones o medidas medioambientales del Programa Operativo. «Cuaderno de campo» para apuntar tratamientos, abonados y labores de sus parcelas.</p></details>
+    <details><summary>¿Cómo la instalo en el móvil o en el ordenador?</summary><p>Pulse «Instalar app» arriba. Se instala una sola aplicación con el logo de San Alfonso y desde ella entra en las dos.</p></details>
+    <details><summary>¿Dónde están mis datos?</summary><p>Los del cuaderno de campo se guardan en su propio móvil u ordenador. Las solicitudes se envían a la cooperativa.</p></details>
+    <details><summary>Cada aplicación tiene su propio botón «Dudas»</summary><p>Dentro de Solicitudes y del Cuaderno de campo encontrará respuestas sobre cada paso.</p></details>
+    <details><summary>¿A quién llamo si tengo un problema?</summary><p>Al técnico de su cooperativa. San Alfonso: Javier Tiburcio o Javier Ferrer.</p></details>
+    <p style="margin-top:14px"><button type="button" class="ok" id="dudasX">Cerrar</button></p>
+  </div>
+</div>
 
 <div id="help" class="help hidden" role="dialog" aria-modal="true" aria-labelledby="helpT">
   <div>
     <h3 id="helpT">Añadir a la pantalla de inicio</h3>
     <ol id="helpL"></ol>
-    <button type="button" id="helpX">Entendido</button>
+    <button type="button" class="ok" id="helpX">Entendido</button>
   </div>
 </div>
 
@@ -154,6 +204,8 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
   var btn=document.getElementById('btnInst'), help=document.getElementById('help'), list=document.getElementById('helpL'), ev=null;
   var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var D=document.getElementById('dudas'); document.getElementById('bDudas').onclick=function(){ D.classList.remove('hidden'); };
+  document.getElementById('dudasX').onclick=function(){ D.classList.add('hidden'); }; D.addEventListener('click',function(e){ if(e.target===D) D.classList.add('hidden'); });
   if(standalone) return;
   // el botón se ve siempre (salvo si ya se abre como app instalada)
   btn.classList.remove('hidden');
