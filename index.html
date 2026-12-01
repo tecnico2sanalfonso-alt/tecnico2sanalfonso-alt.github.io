@@ -59,6 +59,9 @@ main{flex:1;padding:28px 18px 10px}
 .inst{display:flex;justify-content:center;margin:6px 0 4px}
 .inst button{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:10px;min-height:44px;padding:0 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 .inst button:hover{background:var(--green-soft)}
+.inst button.pulse{background:var(--green);color:#fff;box-shadow:0 0 0 0 rgba(31,90,67,.5);animation:pl 1.6s ease-out 3}
+@keyframes pl{to{box-shadow:0 0 0 14px rgba(31,90,67,0)}}
+@media (prefers-reduced-motion:reduce){.inst button.pulse{animation:none}}
 .hidden{display:none!important}
 
 .help{position:fixed;inset:0;background:rgba(20,30,25,.45);z-index:60;display:grid;place-items:center;padding:16px}
@@ -131,7 +134,7 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
     </div>
   </a>
 
-  <div class="inst"><button id="btnInst" class="hidden" type="button">Añadir a la pantalla de inicio</button></div>
+  <div class="inst"><button id="btnInst" class="hidden" type="button">Instalar la app de San Alfonso</button></div>
 </main>
 
 <footer>San Alfonso Coop. V. · CIF F12654596</footer>
@@ -156,10 +159,15 @@ footer{padding:14px 0 calc(18px + env(safe-area-inset-bottom));text-align:center
   btn.addEventListener('click',function(){
     if(ev){ ev.prompt(); ev.userChoice.finally(function(){ ev=null; btn.classList.add('hidden'); }); return; }
     list.innerHTML = ios
-      ? '<li>Pulse el botón <b>Compartir</b> de Safari (cuadrado con flecha).</li><li>Elija <b>Añadir a pantalla de inicio</b>.</li><li>Pulse <b>Añadir</b>.</li>'
+      ? '<li>Pulse el botón <b>Compartir</b> de Safari (cuadrado con flecha).</li><li>Elija <b>Añadir a pantalla de inicio</b>.</li><li>Pulse <b>Añadir</b>.</li><li>Aparecerá el logo de San Alfonso con las dos apps dentro.</li>'
       : '<li>Abra el menú del navegador (<b>⋮</b>).</li><li>Elija <b>Instalar aplicación</b> o <b>Añadir a pantalla de inicio</b>.</li>';
     help.classList.remove('hidden');
   });
+  // llegada desde una de las apps con «Instalar app»: se ofrece instalar la entrada completa
+  if(/[?&]instalar=1/.test(location.search)){
+    btn.classList.remove('hidden'); btn.classList.add('pulse'); history.replaceState(null,'',location.pathname);
+    setTimeout(function(){ if(!ev) btn.click(); },ios?300:1500);
+  }
   document.getElementById('helpX').addEventListener('click',function(){ help.classList.add('hidden'); });
   help.addEventListener('click',function(e){ if(e.target===help) help.classList.add('hidden'); });
 })();
