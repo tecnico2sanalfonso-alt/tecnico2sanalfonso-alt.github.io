@@ -1,24 +1,32 @@
 {
- "name": "Guía técnica Moasure · GETEC",
+ "id": "./",
+ "name": "Moasure · GETEC",
  "short_name": "Moasure GETEC",
+ "description": "Guía técnica del medidor Moasure para levantamientos topográficos.",
+ "lang": "es",
  "start_url": "./",
+ "scope": "./",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#1d1d1b",
- "lang": "es",
  "icons": [
   {
    "src": "icon-192.png",
    "sizes": "192x192",
-   "type": "image/png"
+   "type": "image/png",
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ],
- "scope": "./",
- "id": "./"
+ ]
 }

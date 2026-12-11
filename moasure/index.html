@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1d1b"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1d1b"><link rel="icon" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moasure GETEC">
 <title>Moasure: guía técnica de levantamiento</title>
 <meta name="claude:search" content="Guía técnica interactiva y sin conexión del medidor Moasure ONE y Moasure 2 para levantamientos topográficos: fichas de funciones, tabla de capacidades por modelo, buscador con lupa que lleva a la explicación, chat de preguntas frecuentes por palabras clave y generador de protocolos de campo por reglas. Maquetada como un documento técnico sobrio: Arial, negro sobre blanco, títulos numerados y tablas con cabecera gris.">
 <style>
@@ -39,6 +39,9 @@ h2>span:first-child,h3>span:first-child{color:var(--acc)}
 .lupa{width:46px;height:46px;border:1.5px solid var(--tld);color:var(--tld);background:var(--bg);display:grid;place-items:center;cursor:pointer;flex:none}
 .lupa svg{width:22px;height:22px}
 @media(max-width:560px){.dtit{display:none}}
+.inst{display:none;min-height:46px;padding:0 14px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;cursor:pointer}
+.inst.on{display:block}
+.ios{display:none;border-bottom:1.5px solid var(--line);background:var(--tlp);padding:12px 0;font-size:15px}.ios.on{display:block}
 .sp{display:none;border-bottom:1.5px solid var(--line);background:var(--bg);padding:14px 0 16px}
 .sp.on{display:block}
 .sbox{display:flex;gap:8px}
@@ -56,11 +59,13 @@ h2>span:first-child,h3>span:first-child{color:var(--acc)}
  <img class="logo" src="logo.png" alt="GETEC. Soluciones en ingeniería" width="110" height="46">
  <div class="hr">
   <span class="dtit">Guía técnica Moasure. Levantamiento topográfico</span>
+  <button class="inst" id="inst" type="button">Instalar app</button>
   <button class="lupa" id="lupa" type="button" aria-label="Buscar en la guía" aria-expanded="false">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
   </button>
  </div>
 </div></header>
+<div class="ios" id="ios"><div class="wrap">Para instalarla en iPhone o iPad: abre esta página en Safari, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.</div></div>
 <div class="sp" id="sp"><div class="wrap">
  <div class="sbox"><input id="sq" type="search" placeholder="Ej.: medir tubería, curvas de nivel, exportar a Civil 3D" aria-label="Buscar en toda la guía" autocomplete="off"></div>
  <p class="sh" id="sh">Busca en fichas, capacidades y preguntas frecuentes. Pulsa un resultado para ir a la explicación.</p>
@@ -404,6 +409,12 @@ function go(id){
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
 
+/* Instalación (solo en la versión publicada con manifiesto) */
+{let dp=null;const st=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;const hasM=!!document.querySelector('link[rel="manifest"]');
+ if(hasM&&!st){addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("inst").classList.add("on")});
+  if(/iphone|ipad|ipod/i.test(navigator.userAgent))$("inst").classList.add("on");
+  $("inst").addEventListener("click",async()=>{if(dp){dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$("inst").classList.remove("on")}else $("ios").classList.toggle("on")});
+  addEventListener("appinstalled",()=>$("inst").classList.remove("on"))}}
 /* Lupa */
 function openSearch(){$("sp").classList.add("on");$("lupa").setAttribute("aria-expanded","true");$("sq").focus()}
 function closeSearch(){$("sp").classList.remove("on");$("lupa").setAttribute("aria-expanded","false")}
