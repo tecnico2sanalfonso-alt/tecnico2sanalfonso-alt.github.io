@@ -1,10 +1,36 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La guía Moasure se ha trasladado</title>
-<meta http-equiv="refresh" content="0; url=https://moasure-getec-guia.netlify.app/">
 <link rel="canonical" href="https://moasure-getec-guia.netlify.app/">
-<style>body{font:16px/1.5 Arial,sans-serif;max-width:560px;margin:15vh auto;padding:0 20px}a{color:#d02a00}</style>
+<style>
+body{font:16px/1.55 Arial,sans-serif;max-width:600px;margin:10vh auto;padding:0 20px;color:#1d1d1b}
+h1{font-size:21px;margin:0 0 12px}
+.caja{border:2px solid #d02a00;border-radius:10px;padding:16px 18px;background:#fff6f3}
+ol{padding-left:20px}li{margin:6px 0}
+a.btn{display:inline-block;margin-top:12px;padding:11px 18px;background:#1d1d1b;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold}
+.peq{font-size:13px;color:#555;margin-top:18px}
+</style>
 </head><body>
-<p>La Guía técnica Moasure · GETEC está ahora en <a href="https://moasure-getec-guia.netlify.app/">moasure-getec-guia.netlify.app</a>.</p>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){if(new URL(x.scope).pathname.indexOf("/moasure/")===0)x.unregister();});});location.replace("https://moasure-getec-guia.netlify.app/");</script>
+<div id="msg">
+<p>La Guía técnica Moasure · GETEC está ahora en <a href="https://moasure-getec-guia.netlify.app/">moasure-getec-guia.netlify.app</a>. Redirigiendo…</p>
+</div>
+<script>
+/* Esta dirección antigua compartía dominio con la app de San Alfonso y hacía que las dos apps instaladas se mezclaran.
+   - En el navegador normal: redirige a la guía nueva.
+   - Dentro de una app instalada (la antigua): no redirige; explica cómo desinstalarla e instalar la nueva. */
+(function(){
+  if("serviceWorker"in navigator)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){if(new URL(x.scope).pathname.indexOf("/moasure/")===0)x.unregister();});});
+  if(window.caches)caches.keys().then(function(k){k.forEach(function(x){if(x.indexOf("moasure-")===0)caches.delete(x);});});
+  var inst=window.matchMedia&&matchMedia("(display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen), (display-mode: window-controls-overlay)").matches||navigator.standalone===true;
+  var NUEVA="https://moasure-getec-guia.netlify.app/";
+  if(!inst){location.replace(NUEVA);return;}
+  document.getElementById("msg").innerHTML=
+   '<div class="caja"><h1>Esta app de Moasure ya no se usa</h1>'+
+   '<p>Es una versión antigua que estaba en el mismo dominio que la app de San Alfonso y por eso se abrían una en lugar de la otra.</p>'+
+   '<ol><li><b>Desinstala esta app.</b> En el ordenador: menú <b>⋮</b> de esta ventana → <b>Desinstalar</b>. En el móvil: mantén pulsado el icono → <b>Desinstalar</b> o <b>Quitar</b>.</li>'+
+   '<li><b>Instala la nueva</b> desde el botón de abajo (en Chrome: icono de instalar de la barra de direcciones o menú ⋮ → <b>Instalar</b>).</li></ol>'+
+   '<a class="btn" href="'+NUEVA+'" target="_blank" rel="noopener">Abrir la guía nueva para instalarla</a>'+
+   '<p class="peq">La app de San Alfonso no hay que tocarla.</p></div>';
+})();
+</script>
 </body></html>
